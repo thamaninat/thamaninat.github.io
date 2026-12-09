@@ -1,0 +1,21 @@
+---
+layout: default
+title: البحث
+permalink: /bahth/
+---
+<h1 class="page-title">البحث في ذاكرة الفن</h1>
+<div class="bahth">
+  <input id="q" type="search" placeholder="اكتب اسم فنان أو فيلم أو سنة…" autocomplete="off" aria-label="البحث">
+  <p class="desc center" id="hal">ابحث في العناوين والمتون والسنين.</p>
+  <ul class="list" id="nataij"></ul>
+</div>
+<script>
+(function(){var d=[],q=document.getElementById('q'),o=document.getElementById('nataij'),h=document.getElementById('hal');
+function n(s){return (s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase()}
+fetch('{{ "/search.json" | relative_url }}').then(function(r){return r.json()}).then(function(j){d=j;if(location.hash){q.value=decodeURIComponent(location.hash.slice(1));go()}});
+function go(){var t=n(q.value.trim());o.innerHTML='';if(t.length<2){h.textContent='ابحث في العناوين والمتون والسنين.';return}
+var r=d.filter(function(x){return n(x.title+' '+x.sanat+' '+x.text).indexOf(t)>-1});
+h.textContent=r.length?('وجدنا '+r.length+' من المقالات'):'لم نجد شيئًا بهذا اللفظ.';
+r.forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.url;a.textContent=x.title;li.appendChild(a);var s=document.createElement('span');s.className='date';s.textContent=' '+x.bab+(x.sanat?' · '+x.sanat:'');li.appendChild(s);o.appendChild(li)})}
+q.addEventListener('input',go);})();
+</script>

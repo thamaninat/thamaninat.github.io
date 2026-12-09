@@ -87,3 +87,56 @@ img{max-width:100%;height:auto}
 .asl li{margin:.15rem 0;line-height:1.8}
 .masthead{background:linear-gradient(var(--paper2),var(--paper2)) padding-box}
 .logo::before,.logo::after{content:" ✦ ";color:var(--gold);font-size:1.4rem;vertical-align:middle}
+/* ===== الهيكل الجديد: الألوان والخطوط من المتغيرات نفسها ===== */
+.taqaddum{position:fixed;top:0;right:0;height:3px;width:0;background:var(--gold);z-index:10;transition:width .1s linear}
+.takhatti{position:absolute;right:-999px}.takhatti:focus{right:1rem;top:.5rem;background:var(--paper2);padding:.2rem .6rem;z-index:11}
+.card-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.sanat{font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:.95rem}
+.sec-title{font-family:"Aref Ruqaa",serif;color:var(--accent);text-align:center;font-size:1.6rem;margin:.4rem 0}
+.sec-title::before,.sec-title::after{content:" ❖ ";color:var(--gold);font-size:.9rem}
+/* شريط العقود */
+.uqud{margin:2.2rem 0 0}
+.uqud-sharit{display:flex;gap:.6rem;overflow-x:auto;padding:.4rem .2rem 1rem;scroll-snap-type:x mandatory;border-bottom:1px solid var(--rule);position:relative}
+.aqd{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;min-width:6.2rem;padding:.4rem .8rem;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;background:var(--paper2);color:var(--ink)}
+.aqd b{font-family:"Aref Ruqaa",serif;font-size:1.4rem;line-height:1.4;color:var(--accent)}
+.aqd small{color:var(--muted);font-size:.75rem}
+.aqd:hover{text-decoration:none;border-color:var(--gold)}
+/* أعمدة الأبواب في الصفحة الأولى */
+.abwab-ula{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:3px double var(--ink);border-bottom:3px double var(--ink);margin-bottom:1.5rem}
+.amud{padding:.6rem 1rem 1rem;border-left:1px solid var(--rule)}
+.amud:last-child{border-left:0}
+.amud-title{font-family:"Aref Ruqaa",serif;font-size:1.45rem;margin:0;text-align:center}
+.amud-title a{color:var(--accent)}
+.amud .desc{font-size:.8rem;text-align:center;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+.satr{padding:.45rem 0;border-bottom:1px dotted var(--rule)}
+.satr:last-of-type{border-bottom:0}
+.satr h3{font-size:1.08rem;line-height:1.7;margin:0}
+.satr h3 a{color:var(--ink)}
+.satr p{margin:.2rem 0 0;font-size:.88rem;text-align:justify;color:var(--muted)}
+/* الخط الزمني */
+.khatt{position:relative;max-width:760px;margin:1rem auto;padding-right:2.2rem}
+.khatt::before{content:"";position:absolute;right:.7rem;top:0;bottom:0;width:2px;background:var(--rule)}
+.aqd-title{font-family:"Aref Ruqaa",serif;color:var(--accent);margin:1.8rem 0 .4rem;position:relative}
+.aqd-title::before{content:"✦";position:absolute;right:-1.95rem;color:var(--gold);background:var(--paper);line-height:1.5}
+.nuqta{position:relative;padding:.4rem 0 .8rem;border-bottom:1px dotted var(--rule)}
+.nuqta::before{content:"";position:absolute;right:-1.72rem;top:1.05rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.nuqta h3{margin:0;font-size:1.25rem;line-height:1.6}.nuqta h3 a{color:var(--ink)}
+.nuqta p{margin:0 0 .3rem;color:var(--muted);font-size:.9rem}
+/* صفحة المقالة */
+.masar{font-size:.8rem;color:var(--muted);text-align:center;margin:-1rem 0 1rem}
+.masar a{color:var(--muted)}
+.fihris-maqala{max-width:520px;margin:0 auto 1.6rem;border:1px solid var(--rule);background:var(--paper2);padding:.3rem 1rem;font-size:.9rem}
+.fihris-maqala summary{cursor:pointer;font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:1.05rem}
+.fihris-maqala ol{margin:.3rem 0;padding-right:1.4rem}
+.asl summary{cursor:pointer;list-style:none}.asl summary::-webkit-details-marker{display:none}
+.asl summary h2{display:inline}.asl summary h2::after{content:" ▾";font-size:.8rem}
+.matn h2{scroll-margin-top:1rem}
+.ziyada{max-width:980px;margin:2.5rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;border-top:3px double var(--ink);padding-top:1rem}
+.ziyada .card{margin-bottom:1rem}
+/* فهرس الأبواب والبحث */
+.fihris{text-align:center;border:0;margin:0 0 1.5rem}
+.fihris a{margin:0 .7rem;font-weight:700}
+.bahth{max-width:640px;margin:0 auto}
+.bahth input{width:100%;font:inherit;font-size:1.1rem;padding:.5rem 1rem;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;background:var(--paper2);color:var(--ink)}
+.bahth input:focus{border-color:var(--gold)}
+@media (max-width:640px){.amud{border-left:0;border-bottom:1px solid var(--rule)}.khatt{padding-right:1.8rem}}

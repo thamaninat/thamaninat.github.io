@@ -7,24 +7,50 @@ layout: default
 <section class="lead">
   {% if latest.image %}<a href="{{ latest.url | relative_url }}"><img class="lead-img" src="{{ latest.image }}" alt="{{ latest.image_alt | escape }}" loading="eager"></a>{% endif %}
   <span class="label">أحدث المقالات</span>
-  <a class="bab" href="{{ '/abwab/' | relative_url }}#{{ latest.bab }}">{{ lbab.name }}</a>
+  <div class="card-meta"><a class="bab" href="{{ '/abwab/' | relative_url }}#{{ latest.bab }}">{{ lbab.name }}</a>{% if latest.sanat %}<span class="sanat">{{ latest.sanat }}</span>{% endif %}</div>
   <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
   {% if latest.subtitle %}<p class="subtitle">{{ latest.subtitle }}</p>{% endif %}
   <p class="excerpt">{{ latest.excerpt | strip_html | truncatewords: 70 }}</p>
-  <a class="more" href="{{ latest.url | relative_url }}">تتمّة المقالة ←</a>
+  <a class="more" href="{{ latest.url | relative_url }}">تتمّة المقالة ←</a> · {% include qiraa.html p=latest %}
 </section>
-<div class="orn wide">❧ ❧ ❧</div>
 {%- endif -%}
-<section class="grid">
-{%- for post in site.posts offset:1 limit:12 -%}
-  {%- assign b = site.data.abwab[post.bab] -%}
-  <article class="card">
-    {% if post.image %}<a href="{{ post.url | relative_url }}"><img class="card-img" src="{{ post.image }}" alt="{{ post.image_alt | escape }}" loading="lazy"></a>{% endif %}
-    <a class="bab" href="{{ '/abwab/' | relative_url }}#{{ post.bab }}">{{ b.name }}</a>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-    <p>{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
-    <span class="date">{% include date.html d=post.date %}</span>
-  </article>
+
+{%- assign dated = site.posts | where_exp: "p", "p.sanat" -%}
+{%- assign decs = "" | split: "" -%}
+{%- for p in dated -%}{%- assign d = p.sanat | slice: 0, 3 | append: "0" -%}{%- assign decs = decs | push: d -%}{%- endfor -%}
+{%- assign decs = decs | uniq | sort -%}
+<section class="uqud">
+  <h2 class="sec-title">رحلة عبر العقود</h2>
+  <p class="desc center">ننشر على غير ترتيب، فاختر عقدًا تقرأ ما كُتب عنه.</p>
+  <div class="uqud-sharit">
+  {%- for d in decs -%}
+    {%- assign n = 0 -%}{%- for p in dated -%}{%- assign pd = p.sanat | slice: 0, 3 | append: "0" -%}{%- if pd == d -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    <a class="aqd" href="{{ '/zaman/' | relative_url }}#d{{ d }}"><b>{{ d }}</b><small>{{ n }} {% if n == 1 %}مقالة{% elsif n == 2 %}مقالتان{% else %}مقالات{% endif %}</small></a>
+  {%- endfor -%}
+  </div>
+</section>
+
+<div class="orn wide">❧ ❧ ❧</div>
+
+<section class="abwab-ula">
+{%- for b in site.data.abwab -%}
+  {%- assign key = b[0] -%}{%- assign info = b[1] -%}
+  {%- assign posts = site.posts | where: "bab", key -%}
+  {%- if posts.size > 0 -%}
+  <div class="amud">
+    <h2 class="amud-title"><a href="{{ '/abwab/' | relative_url }}#{{ key }}">{{ info.name }}</a></h2>
+    <p class="desc">{{ info.desc }}</p>
+    {%- for p in posts limit:3 -%}
+    <article class="satr">
+      {% if p.sanat %}<span class="sanat">{{ p.sanat }}</span>{% endif %}
+      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+      {% if forloop.first %}<p>{{ p.excerpt | strip_html | truncatewords: 22 }}</p>{% endif %}
+    </article>
+    {%- endfor -%}
+    {% if posts.size > 3 %}<a class="more" href="{{ '/abwab/' | relative_url }}#{{ key }}">سائر الباب ({{ posts.size }}) ←</a>{% endif %}
+  </div>
+  {%- endif -%}
 {%- endfor -%}
 </section>
-<p class="center"><a class="more" href="{{ '/arshif/' | relative_url }}">سائر المقالات في الأرشيف ←</a></p>
+
+<p class="center"><a class="more" href="{{ '/arshif/' | relative_url }}">كل المقالات في الأرشيف ←</a></p>

@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{%- for p in site.posts -%}{"title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"bab":{{ site.data.abwab[p.bab].name | jsonify }},"sanat":{{ p.sanat | default: "" | jsonify }},"text":{{ p.content | strip_html | strip_newlines | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]

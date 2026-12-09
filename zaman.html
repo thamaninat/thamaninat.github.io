@@ -1,0 +1,21 @@
+---
+layout: default
+title: رحلة العقود
+permalink: /zaman/
+---
+<h1 class="page-title">رحلة عبر العقود</h1>
+<p class="desc center">المقالات مرتبة بحسب زمن أحداثها، من أقدمها إلى أحدثها.</p>
+{%- assign dated = site.posts | where_exp: "p", "p.sanat" | sort: "sanat" -%}
+<div class="khatt">
+{%- assign cur = "" -%}
+{%- for p in dated -%}
+  {%- assign d = p.sanat | slice: 0, 3 | append: "0" -%}
+  {%- if d != cur -%}{%- assign cur = d -%}<h2 class="aqd-title" id="d{{ d }}">عقد {{ d }}</h2>{%- endif -%}
+  <div class="nuqta">
+    <span class="sanat">{{ p.sanat }}</span>
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    <p>{{ p.subtitle }}</p>
+    <a class="bab" href="{{ '/abwab/' | relative_url }}#{{ p.bab }}">{{ site.data.abwab[p.bab].name }}</a>
+  </div>
+{%- endfor -%}
+</div>

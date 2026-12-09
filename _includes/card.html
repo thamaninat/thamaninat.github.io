@@ -1,0 +1,8 @@
+{%- assign b = site.data.abwab[include.p.bab] -%}
+<article class="card">
+  {% if include.p.image %}<a href="{{ include.p.url | relative_url }}"><img class="card-img" src="{{ include.p.image }}" alt="{{ include.p.image_alt | escape }}" loading="lazy"></a>{% endif %}
+  <div class="card-meta"><a class="bab" href="{{ '/abwab/' | relative_url }}#{{ include.p.bab }}">{{ b.name }}</a>{% if include.p.sanat %}<span class="sanat">{{ include.p.sanat }}</span>{% endif %}</div>
+  <h3><a href="{{ include.p.url | relative_url }}">{{ include.p.title }}</a></h3>
+  {% unless include.short %}<p>{{ include.p.excerpt | strip_html | truncatewords: 28 }}</p>{% endunless %}
+  {% include qiraa.html p=include.p %}
+</article>

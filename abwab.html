@@ -4,15 +4,15 @@ title: الأبواب
 permalink: /abwab/
 ---
 <h1 class="page-title">أبواب ذاكرة الفن</h1>
+<nav class="fihris">{%- for b in site.data.abwab -%}<a href="#{{ b[0] }}">{{ b[1].name }}</a>{%- endfor -%}</nav>
 {%- for b in site.data.abwab -%}
 {%- assign key = b[0] -%}{%- assign info = b[1] -%}
 {%- assign posts = site.posts | where: "bab", key -%}
 <section class="bab-sec" id="{{ key }}">
   <h2>{{ info.name }} <small>({{ posts.size }})</small></h2>
   <p class="desc">{{ info.desc }}</p>
-  <ul class="list">
-  {%- for p in posts -%}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="date">{% include date.html d=p.date %}</span></li>{%- endfor -%}
-  {%- if posts.size == 0 -%}<li class="empty">لم يُنشر في هذا الباب شيء بعد.</li>{%- endif -%}
-  </ul>
+  {%- if posts.size == 0 -%}<p class="empty">لم يُنشر في هذا الباب شيء بعد.</p>{%- else -%}
+  <div class="grid">{%- for p in posts -%}{% include card.html p=p short=true %}{%- endfor -%}</div>
+  {%- endif -%}
 </section>
 {%- endfor -%}

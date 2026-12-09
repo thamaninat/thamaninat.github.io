@@ -2,28 +2,46 @@
 layout: default
 ---
 {%- assign bab = site.data.abwab[page.bab] -%}
+<div class="masar" role="navigation" aria-label="مسار التصفح"><a href="{{ '/' | relative_url }}">الصفحة الأولى</a> ‹ <a href="{{ '/abwab/' | relative_url }}#{{ page.bab }}">{{ bab.name }}</a>{% if page.sanat %} ‹ <a href="{{ '/zaman/' | relative_url }}#d{{ page.sanat | slice: 0, 3 }}0">عقد {{ page.sanat | slice: 0, 3 }}0</a>{% endif %}</div>
 <article class="maqala">
   <header>
     {% if bab %}<a class="bab" href="{{ '/abwab/' | relative_url }}#{{ page.bab }}">{{ bab.name }}</a>{% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
-    <p class="byline">{% include date.html d=page.date %}{% if page.sanat %} · سنة الحدث: {{ page.sanat }}{% endif %}</p>
+    <p class="byline">{% include date.html d=page.date %}{% if page.sanat %} · سنة الحدث: {{ page.sanat }}{% endif %} · {% include qiraa.html p=page %}</p>
     <div class="orn">۞</div>
   </header>
   {% if page.image %}{% include figure.html p=page %}{% endif %}
+  <details class="fihris-maqala" id="fihris" hidden><summary>في هذه المقالة</summary><ol></ol></details>
   <div class="matn">
 {{ content }}
   </div>
-  <aside class="asl">
-    <h2>المصادر</h2>
+  <details class="asl" open>
+    <summary><h2>المصادر</h2></summary>
     <ol>
     {%- for m in page.sources -%}
       <li>{% if m.author %}{{ m.author }}، {% endif %}{% if m.url %}<a href="{{ m.url }}" rel="noopener" target="_blank">{{ m.title }}</a>{% else %}«{{ m.title }}»{% endif %}{% if m.site %}، {{ m.site }}{% endif %}{% if m.year %}، {{ m.year }}{% endif %}.</li>
     {%- endfor -%}
     </ol>
-  </aside>
-  <nav class="next-prev">
-    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">« {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} »</a>{% endif %}
-  </nav>
+  </details>
 </article>
+{%- assign same = site.posts | where: "bab", page.bab | where_exp: "p", "p.url != page.url" -%}
+{%- if page.sanat -%}{%- assign mydec = page.sanat | slice: 0, 3 -%}
+{%- assign era = site.posts | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.sanat" | where_exp: "p", "p.bab != page.bab" -%}{%- endif -%}
+{%- capture ziyada -%}
+  {%- if same.size > 0 -%}
+  <div><h2 class="sec-title">من الباب نفسه</h2>{%- for p in same limit:3 -%}{% include card.html p=p short=true %}{%- endfor -%}</div>
+  {%- endif -%}
+  {%- assign shown = 0 -%}
+  {%- capture eraout -%}{%- for p in era -%}{%- assign pd = p.sanat | slice: 0, 3 -%}{%- assign diff = pd | minus: mydec | abs -%}{%- if diff <= 1 and shown < 3 -%}{%- assign shown = shown | plus: 1 -%}{% include card.html p=p short=true %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+  {%- if shown > 0 -%}<div><h2 class="sec-title">من الحقبة نفسها</h2>{{ eraout }}</div>{%- endif -%}
+{%- endcapture -%}
+{%- assign zs = ziyada | strip -%}{%- if zs != "" -%}<section class="ziyada">{{ ziyada }}</section>{%- endif -%}
+<nav class="next-prev">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">« {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} »</a>{% endif %}
+</nav>
+<script>
+(function(){var hs=document.querySelectorAll('.matn h2'),f=document.getElementById('fihris');if(hs.length<3)return;var ol=f.querySelector('ol');
+hs.forEach(function(h,i){if(!h.id)h.id='q'+(i+1);var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.appendChild(a);ol.appendChild(li)});f.hidden=false;})();
+</script>
