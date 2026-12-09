@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
+</head>
+<body>
+<header class="masthead">
+  <div class="frame">
+    <div class="meta-row"><span>من النشأة إلى مطلع ٢٠٠٠</span><span>{% include date.html d=site.time %}</span></div>
+    <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="tagline">{{ site.tagline }}</p>
+    <nav>
+      <a href="{{ '/' | relative_url }}">الصفحة الأولى</a>
+      <a href="{{ '/abwab/' | relative_url }}">الأبواب</a>
+      <a href="{{ '/arshif/' | relative_url }}">الأرشيف</a>
+      <a href="{{ '/an-almawqi/' | relative_url }}">عن الموقع</a>
+    </nav>
+  </div>
+</header>
+<main class="frame">
+{{ content }}
+</main>
+<footer class="frame foot">
+  <div class="orn">❦</div>
+  <p>كل واقعة في هذه الصحيفة موثّقة بمصدرين مستقلين على الأقل، وفي ذيل كل مقالة ثَبَتُ مصادرها.</p>
+  <p>{{ site.title }} · {{ site.time | date: "%Y" }}</p>
+</footer>
+</body>
+</html>

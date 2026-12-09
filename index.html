@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign latest = site.posts | first -%}
+{%- if latest -%}
+{%- assign lbab = site.data.abwab[latest.bab] -%}
+<section class="lead">
+  {% if latest.image %}<a href="{{ latest.url | relative_url }}"><img class="lead-img" src="{{ latest.image }}" alt="{{ latest.image_alt | escape }}" loading="eager"></a>{% endif %}
+  <span class="label">أحدث المقالات</span>
+  <a class="bab" href="{{ '/abwab/' | relative_url }}#{{ latest.bab }}">{{ lbab.name }}</a>
+  <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+  {% if latest.subtitle %}<p class="subtitle">{{ latest.subtitle }}</p>{% endif %}
+  <p class="excerpt">{{ latest.excerpt | strip_html | truncatewords: 70 }}</p>
+  <a class="more" href="{{ latest.url | relative_url }}">تتمّة المقالة ←</a>
+</section>
+<div class="orn wide">❧ ❧ ❧</div>
+{%- endif -%}
+<section class="grid">
+{%- for post in site.posts offset:1 limit:12 -%}
+  {%- assign b = site.data.abwab[post.bab] -%}
+  <article class="card">
+    {% if post.image %}<a href="{{ post.url | relative_url }}"><img class="card-img" src="{{ post.image }}" alt="{{ post.image_alt | escape }}" loading="lazy"></a>{% endif %}
+    <a class="bab" href="{{ '/abwab/' | relative_url }}#{{ post.bab }}">{{ b.name }}</a>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p>{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+    <span class="date">{% include date.html d=post.date %}</span>
+  </article>
+{%- endfor -%}
+</section>
+<p class="center"><a class="more" href="{{ '/arshif/' | relative_url }}">سائر المقالات في الأرشيف ←</a></p>
