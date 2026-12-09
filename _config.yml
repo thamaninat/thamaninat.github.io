@@ -3,7 +3,7 @@ tagline: "أخبار الفن المصري وأعلامه من نشأته إلى
 description: "مقالات موثّقة في تاريخ السينما والغناء والمسرح في مصر وسِيَر أعلامها، من النشأة إلى مطلع سنة 2000، بأسلوب كتّاب العربية في مطلع القرن العشرين."
 lang: ar
 url: "https://zamanati.github.io"
-baseurl: ""
+baseurl: "/zamanati"
 permalink: /maqalat/:year/:month/:day/:title/
 timezone: Africa/Cairo
 markdown: kramdown
