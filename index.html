@@ -13,19 +13,19 @@ layout: default
   <p class="excerpt">{{ latest.excerpt | strip_html | truncatewords: 70 }}</p>
   <a class="more" href="{{ latest.url | relative_url }}">تتمّة المقالة ←</a> · {% include qiraa.html p=latest %}
 </section>
+{%- else -%}
+<section class="lead"><span class="label">مرحبًا</span><h2>زماناتي: عقد الثمانينات</h2><p class="excerpt">أعدنا ترتيب الصحيفة لتروي حكايات الثمانينات في أنحاء العالم، من الحاسوب الشخصي إلى ملاعب الكرة ودور السينما، والمقالات الأولى في الطريق.</p></section>
 {%- endif -%}
 
 {%- assign dated = site.posts | where_exp: "p", "p.sanat" -%}
-{%- assign decs = "" | split: "" -%}
-{%- for p in dated -%}{%- assign d = p.sanat | slice: 0, 3 | append: "0" -%}{%- assign decs = decs | push: d -%}{%- endfor -%}
-{%- assign decs = decs | uniq | sort -%}
 <section class="uqud">
-  <h2 class="sec-title">رحلة عبر العقود</h2>
-  <p class="desc center">ننشر على غير ترتيب، فاختر عقدًا تقرأ ما كُتب عنه.</p>
+  <h2 class="sec-title">رحلة عبر سني الثمانينات</h2>
+  <p class="desc center">ننشر على غير ترتيب، فاختر سنة تقرأ ما كُتب عنها.</p>
   <div class="uqud-sharit">
-  {%- for d in decs -%}
-    {%- assign n = 0 -%}{%- for p in dated -%}{%- assign pd = p.sanat | slice: 0, 3 | append: "0" -%}{%- if pd == d -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-    <a class="aqd" href="{{ '/zaman/' | relative_url }}#d{{ d }}"><b>{{ d }}</b><small>{{ n }} {% if n == 1 %}مقالة{% elsif n == 2 %}مقالتان{% else %}مقالات{% endif %}</small></a>
+  {%- for y in (1980..1989) -%}
+    {%- assign ys = y | append: "" -%}
+    {%- assign n = 0 -%}{%- for p in dated -%}{%- assign pd = p.sanat | slice: 0, 4 -%}{%- if pd == ys -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    <a class="aqd{% if n == 0 %} fargh{% endif %}" href="{{ '/zaman/' | relative_url }}#s{{ y }}"><b>{{ y }}</b><small>{% if n == 0 %}قريبًا{% elsif n == 1 %}مقالة{% elsif n == 2 %}مقالتان{% elsif n <= 10 %}{{ n }} مقالات{% else %}{{ n }} مقالة{% endif %}</small></a>
   {%- endfor -%}
   </div>
 </section>

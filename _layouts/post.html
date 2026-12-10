@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- assign bab = site.data.abwab[page.bab] -%}
-<div class="masar" role="navigation" aria-label="مسار التصفح"><a href="{{ '/' | relative_url }}">الصفحة الأولى</a> ‹ <a href="{{ '/abwab/' | relative_url }}#{{ page.bab }}">{{ bab.name }}</a>{% if page.sanat %} ‹ <a href="{{ '/zaman/' | relative_url }}#d{{ page.sanat | slice: 0, 3 }}0">عقد {{ page.sanat | slice: 0, 3 }}0</a>{% endif %}</div>
+<div class="masar" role="navigation" aria-label="مسار التصفح"><a href="{{ '/' | relative_url }}">الصفحة الأولى</a> ‹ <a href="{{ '/abwab/' | relative_url }}#{{ page.bab }}">{{ bab.name }}</a>{% if page.sanat %} ‹ <a href="{{ '/zaman/' | relative_url }}#s{{ page.sanat | slice: 0, 4 }}">سنة {{ page.sanat | slice: 0, 4 }}</a>{% endif %}</div>
 <article class="maqala">
   <header>
     {% if bab %}<a class="bab" href="{{ '/abwab/' | relative_url }}#{{ page.bab }}">{{ bab.name }}</a>{% endif %}
@@ -26,15 +26,15 @@ layout: default
   </details>
 </article>
 {%- assign same = site.posts | where: "bab", page.bab | where_exp: "p", "p.url != page.url" -%}
-{%- if page.sanat -%}{%- assign mydec = page.sanat | slice: 0, 3 -%}
+{%- if page.sanat -%}{%- assign mydec = page.sanat | slice: 0, 4 -%}
 {%- assign era = site.posts | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.sanat" | where_exp: "p", "p.bab != page.bab" -%}{%- endif -%}
 {%- capture ziyada -%}
   {%- if same.size > 0 -%}
   <div><h2 class="sec-title">من الباب نفسه</h2>{%- for p in same limit:3 -%}{% include card.html p=p short=true %}{%- endfor -%}</div>
   {%- endif -%}
   {%- assign shown = 0 -%}
-  {%- capture eraout -%}{%- for p in era -%}{%- assign pd = p.sanat | slice: 0, 3 -%}{%- assign diff = pd | minus: mydec | abs -%}{%- if diff <= 1 and shown < 3 -%}{%- assign shown = shown | plus: 1 -%}{% include card.html p=p short=true %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
-  {%- if shown > 0 -%}<div><h2 class="sec-title">من الحقبة نفسها</h2>{{ eraout }}</div>{%- endif -%}
+  {%- capture eraout -%}{%- for p in era -%}{%- assign pd = p.sanat | slice: 0, 4 -%}{%- assign diff = pd | minus: mydec | abs -%}{%- if diff <= 1 and shown < 3 -%}{%- assign shown = shown | plus: 1 -%}{% include card.html p=p short=true %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+  {%- if shown > 0 -%}<div><h2 class="sec-title">من السنين نفسها</h2>{{ eraout }}</div>{%- endif -%}
 {%- endcapture -%}
 {%- assign zs = ziyada | strip -%}{%- if zs != "" -%}<section class="ziyada">{{ ziyada }}</section>{%- endif -%}
 <nav class="next-prev">
