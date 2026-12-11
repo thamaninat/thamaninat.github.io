@@ -9,15 +9,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>
+(function(){var F={neon:'Lalezar&family=Noto+Kufi+Arabic:wght@400;700&family=VT323',hasub:'Reem+Kufi:wght@500;700&family=Noto+Kufi+Arabic:wght@400;700&family=VT323',ashkal:'Lalezar&family=Changa:wght@400;600;800',majalla:'Rakkas&family=El+Messiri:wght@400;700'};
+var t;try{t=localStorage.getItem('thamaninat-tasmim')}catch(e){}
+if(!F[t])t='asas';document.documentElement.setAttribute('data-tasmim',t);
+window.__khutut=F;if(F[t])document.write('<link id="khutut-tasmim" rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+F[t]+'&display=swap">');})();
+</script>
 <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
 </head>
 <body>
 <div class="taqaddum" id="taqaddum" aria-hidden="true"></div>
 <a class="takhatti" href="#matn-raisi">انتقل إلى المحتوى</a>
+<div class="safha">
 <header class="masthead">
   <div class="qaws" aria-hidden="true"></div>
+  <div class="zakhrafa" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><i class="z5"></i></div>
   <div class="frame">
-    <div class="meta-row"><span class="ahd">عقد الثمانينات · ١٩٨٠–١٩٨٩</span><span>{% include date.html d=site.time %}</span></div>
+    <div class="meta-row"><span class="ahd">عقد الثمانينات · ١٩٨٠–١٩٨٩</span>
+      <details class="mubaddil" id="mubaddil">
+        <summary title="اختر تصميم الصحيفة">🎨 <span>التصميم</span></summary>
+        <div class="mubaddil-qaima" role="radiogroup" aria-label="تصميم الموقع">
+          <button type="button" data-t="asas" role="radio"><i style="background:linear-gradient(135deg,#f5eedf 50%,#a8235d 50%)"></i>الصحيفة الأصلية</button>
+          <button type="button" data-t="neon" role="radio"><i style="background:linear-gradient(#ffd23f,#ff3ea5 55%,#120626 55%)"></i>غروب النيون</button>
+          <button type="button" data-t="hasub" role="radio"><i style="background:#061208;box-shadow:inset 0 0 0 3px #7dff9b"></i>شاشة الحاسوب</button>
+          <button type="button" data-t="ashkal" role="radio"><i style="background:conic-gradient(#ffd23f 0 25%,#2ec4b6 0 50%,#ff7eb6 0 75%,#3a86ff 0)"></i>الأشكال الملوّنة</button>
+          <button type="button" data-t="majalla" role="radio"><i style="background:linear-gradient(#d7262e 50%,#1f4fa3 50%)"></i>المجلة المصوّرة</button>
+        </div>
+      </details>
+      <span class="tarikh">{% include date.html d=site.time %}</span></div>
     <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <p class="tagline">{{ site.tagline }}</p>
     <nav>
@@ -39,6 +59,16 @@
   <p>كل واقعة في هذه الصحيفة موثّقة بمصدرين مستقلين على الأقل، وفي ذيل كل مقالة ثَبَتُ مصادرها.</p>
   <p>{{ site.title }} · {{ site.time | date: "%Y" }}</p>
 </footer>
+</div>
+<script>
+(function(){var d=document.getElementById('mubaddil'),h=document.documentElement;if(!d)return;
+var bs=d.querySelectorAll('button[data-t]');
+function mark(){var c=h.getAttribute('data-tasmim');bs.forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-t')===c)})}
+bs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),F=window.__khutut||{};
+if(F[t]){var l=document.getElementById('khutut-tasmim');if(!l){l=document.createElement('link');l.id='khutut-tasmim';l.rel='stylesheet';document.head.appendChild(l)}l.href='https://fonts.googleapis.com/css2?family='+F[t]+'&display=swap'}
+h.setAttribute('data-tasmim',t);try{localStorage.setItem('thamaninat-tasmim',t)}catch(e){}mark();d.open=false})});
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});mark();})();
+</script>
 <script>
 (function(){var b=document.getElementById('taqaddum'),a=document.querySelector('.maqala .matn');
 if(!a){b.remove();return}
